@@ -1,0 +1,58 @@
+/* src/index.css 或 globals.css */
+
+/* 這一行取代原本的 @tailwind base / components / utilities */
+@import "tailwindcss";
+
+/* 自訂主題（對應原本 theme.extend） */
+@theme {
+  /* 顏色 - 直接用 --color- 前綴 */
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffe6e6;
+  --color-primary-500: #ff2442;
+  --color-primary-600: #e60023;
+
+  /* 陰影（對應 boxShadow） */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  /* 自訂動畫（對應 animation + keyframes） */
+  --animate-pulse-slow: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+}
+
+/* 自訂 keyframes（v4 建議直接寫在 @layer utilities 或單獨定義） */
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 如果你有自訂 utility class，也可以寫在這裡 */
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .animate-pulse-slow {
+    animation: var(--animate-pulse-slow);
+  }
+  .animate-fade-in {
+    animation: var(--animate-fade-in);
+  }
+  .animate-slide-up {
+    animation: var(--animate-slide-up);
+  }
+}
